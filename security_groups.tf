@@ -5,14 +5,14 @@
 resource "aws_security_group" "ec2" {
   name_prefix = "${var.project_name}-ec2-"
   description = "Security group for EC2 sample workloads"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = data.aws_vpc.default.id
 
   ingress {
     description = "SSH access"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.vpc_cidr]
+    cidr_blocks = [data.aws_vpc.default.cidr_block]
   }
 
   ingress {
@@ -28,7 +28,7 @@ resource "aws_security_group" "ec2" {
     from_port   = 9100
     to_port     = 9100
     protocol    = "tcp"
-    cidr_blocks = [var.vpc_cidr]
+    cidr_blocks = [data.aws_vpc.default.cidr_block]
   }
 
   ingress {
@@ -36,7 +36,7 @@ resource "aws_security_group" "ec2" {
     from_port   = 4311
     to_port     = 4311
     protocol    = "tcp"
-    cidr_blocks = [var.vpc_cidr]
+    cidr_blocks = [data.aws_vpc.default.cidr_block]
   }
 
   egress {
@@ -62,14 +62,14 @@ resource "aws_security_group" "ec2" {
 resource "aws_security_group" "ecs" {
   name_prefix = "${var.project_name}-ecs-"
   description = "Security group for ECS Fargate tasks"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = data.aws_vpc.default.id
 
   ingress {
     description = "HTTP from ALB"
     from_port   = 8080
     to_port     = 8080
     protocol    = "tcp"
-    cidr_blocks = [var.vpc_cidr]
+    cidr_blocks = [data.aws_vpc.default.cidr_block]
   }
 
   ingress {
@@ -77,7 +77,7 @@ resource "aws_security_group" "ecs" {
     from_port   = 9090
     to_port     = 9090
     protocol    = "tcp"
-    cidr_blocks = [var.vpc_cidr]
+    cidr_blocks = [data.aws_vpc.default.cidr_block]
   }
 
   egress {
@@ -103,7 +103,7 @@ resource "aws_security_group" "ecs" {
 resource "aws_security_group" "rds" {
   name_prefix = "${var.project_name}-rds-"
   description = "Security group for RDS instance"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = data.aws_vpc.default.id
 
   ingress {
     description     = "PostgreSQL from EC2"

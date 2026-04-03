@@ -6,21 +6,14 @@ Terraform infrastructure to test a **portable monitoring framework** on AWS. Dep
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  VPC (10.0.0.0/16)                                      │
+│  Default VPC                                            │
 │                                                         │
 │  ┌──────────────────┐    ┌──────────────────┐           │
-│  │ Public Subnet AZ1│    │ Public Subnet AZ2│           │
+│  │   Subnet AZ1     │    │   Subnet AZ2     │           │
 │  │  ┌────────────┐  │    │  ┌────────────┐  │           │
 │  │  │ EC2 NGINX  │  │    │  │ EC2 NGINX  │  │           │
 │  │  │ + CW Agent │  │    │  │ + CW Agent │  │           │
 │  │  └────────────┘  │    │  └────────────┘  │           │
-│  │  ┌────────────┐  │    │                  │           │
-│  │  │ NAT Gateway│  │    │                  │           │
-│  │  └────────────┘  │    │                  │           │
-│  └──────────────────┘    └──────────────────┘           │
-│                                                         │
-│  ┌──────────────────┐    ┌──────────────────┐           │
-│  │ Private Subnet 1 │    │ Private Subnet 2 │           │
 │  │  ┌────────────┐  │    │  ┌────────────┐  │           │
 │  │  │ECS Fargate │  │    │  │ECS Fargate │  │           │
 │  │  │ (NGINX)    │  │    │  │ (NGINX)    │  │           │
@@ -45,7 +38,7 @@ Terraform infrastructure to test a **portable monitoring framework** on AWS. Dep
 
 | Resource | Details |
 |----------|---------|
-| **VPC** | 2 public + 2 private subnets, NAT Gateway, IGW |
+| **Networking** | Uses default VPC and its existing subnets (no NAT Gateway needed) |
 | **EC2** | 2x t3.micro running NGINX + CloudWatch Agent |
 | **ECS Fargate** | Cluster with NGINX service (2 tasks), Container Insights enabled |
 | **RDS PostgreSQL** | db.t3.micro with Enhanced Monitoring + Performance Insights |
@@ -96,4 +89,4 @@ terraform destroy
 
 ## Cost Estimate (us-east-1, dev)
 
-~$50-70/month — mainly from NAT Gateway (~$32), EC2 instances (~$15), and RDS (~$15). ECS Fargate and CloudWatch are minimal at this scale.
+~$20-35/month — mainly from EC2 instances (~$15) and RDS (~$15). No NAT Gateway cost since we use the default VPC. ECS Fargate and CloudWatch are minimal at this scale.
