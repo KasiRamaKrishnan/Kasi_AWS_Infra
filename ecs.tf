@@ -46,7 +46,7 @@ resource "aws_ecs_task_definition" "sample_app" {
       portMappings = [
         {
           containerPort = 80
-          hostPort      = 8080
+          hostPort      = 80
           protocol      = "tcp"
         }
       ]

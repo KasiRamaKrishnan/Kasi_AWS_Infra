@@ -30,10 +30,8 @@ resource "aws_cloudwatch_dashboard" "main" {
           stacked = false
           region  = var.aws_region
           metrics = [
-            for i, inst in aws_instance.workload : [
-              "AWS/EC2", "CPUUtilization", "InstanceId", inst.id,
-              { label = "Workload-${i + 1}" }
-            ]
+            ["AWS/EC2", "CPUUtilization", "InstanceId", aws_instance.workload[0].id, { label = "Workload-1" }],
+            ["AWS/EC2", "CPUUtilization", "InstanceId", aws_instance.workload[1].id, { label = "Workload-2" }]
           ]
           period = 300
         }
@@ -49,12 +47,12 @@ resource "aws_cloudwatch_dashboard" "main" {
           view    = "timeSeries"
           stacked = false
           region  = var.aws_region
-          metrics = flatten([
-            for i, inst in aws_instance.workload : [
-              ["AWS/EC2", "NetworkIn", "InstanceId", inst.id, { label = "In-${i + 1}" }],
-              ["AWS/EC2", "NetworkOut", "InstanceId", inst.id, { label = "Out-${i + 1}" }],
-            ]
-          ])
+          metrics = [
+            ["AWS/EC2", "NetworkIn", "InstanceId", aws_instance.workload[0].id, { label = "In-1" }],
+            ["AWS/EC2", "NetworkOut", "InstanceId", aws_instance.workload[0].id, { label = "Out-1" }],
+            ["AWS/EC2", "NetworkIn", "InstanceId", aws_instance.workload[1].id, { label = "In-2" }],
+            ["AWS/EC2", "NetworkOut", "InstanceId", aws_instance.workload[1].id, { label = "Out-2" }]
+          ]
           period = 300
         }
       },
@@ -70,10 +68,8 @@ resource "aws_cloudwatch_dashboard" "main" {
           stacked = false
           region  = var.aws_region
           metrics = [
-            for i, inst in aws_instance.workload : [
-              "AWS/EC2", "StatusCheckFailed", "InstanceId", inst.id,
-              { label = "Workload-${i + 1}" }
-            ]
+            ["AWS/EC2", "StatusCheckFailed", "InstanceId", aws_instance.workload[0].id, { label = "Workload-1" }],
+            ["AWS/EC2", "StatusCheckFailed", "InstanceId", aws_instance.workload[1].id, { label = "Workload-2" }]
           ]
           period = 300
         }
@@ -102,8 +98,7 @@ resource "aws_cloudwatch_dashboard" "main" {
           stacked = false
           region  = var.aws_region
           metrics = [
-            ["AWS/ECS", "CPUUtilization", "ClusterName", aws_ecs_cluster.main.name,
-            "ServiceName", aws_ecs_service.sample_app.name]
+            ["AWS/ECS", "CPUUtilization", "ClusterName", aws_ecs_cluster.main.name, "ServiceName", aws_ecs_service.sample_app.name]
           ]
           period = 300
         }
@@ -120,8 +115,7 @@ resource "aws_cloudwatch_dashboard" "main" {
           stacked = false
           region  = var.aws_region
           metrics = [
-            ["AWS/ECS", "MemoryUtilization", "ClusterName", aws_ecs_cluster.main.name,
-            "ServiceName", aws_ecs_service.sample_app.name]
+            ["AWS/ECS", "MemoryUtilization", "ClusterName", aws_ecs_cluster.main.name, "ServiceName", aws_ecs_service.sample_app.name]
           ]
           period = 300
         }
@@ -138,8 +132,7 @@ resource "aws_cloudwatch_dashboard" "main" {
           stacked = false
           region  = var.aws_region
           metrics = [
-            ["ECS/ContainerInsights", "RunningTaskCount", "ClusterName", aws_ecs_cluster.main.name,
-            "ServiceName", aws_ecs_service.sample_app.name]
+            ["ECS/ContainerInsights", "RunningTaskCount", "ClusterName", aws_ecs_cluster.main.name, "ServiceName", aws_ecs_service.sample_app.name]
           ]
           period = 300
         }
@@ -180,7 +173,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         width  = 8
         height = 6
         properties = {
-          title   = "RDS Free Storage Space (GB)"
+          title   = "RDS Free Storage Space"
           view    = "timeSeries"
           stacked = false
           region  = var.aws_region

@@ -16,9 +16,9 @@ data "aws_subnets" "default" {
     name   = "default-for-az"
     values = ["true"]
   }
-}
 
-data "aws_subnet" "selected" {
-  count = min(length(var.availability_zones), length(data.aws_subnets.default.ids))
-  id    = data.aws_subnets.default.ids[count.index]
+  filter {
+    name   = "availability-zone"
+    values = var.availability_zones
+  }
 }

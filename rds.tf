@@ -45,7 +45,7 @@ resource "aws_db_instance" "main" {
   # CloudWatch Logs
   enabled_cloudwatch_logs_exports = ["postgresql", "upgrade"]
 
-  backup_retention_period = 7
+  backup_retention_period = 1
 
   tags = {
     Name = "${var.project_name}-postgres"
